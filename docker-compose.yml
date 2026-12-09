@@ -1,0 +1,27 @@
+# 云服务器部署：docker compose up -d --build
+# 前面再放 Caddy 或 Nginx 做 https 反向代理（配置示例见 README「部署上线 https」）
+services:
+  app:
+    build: .
+    container_name: auto-parts-store
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      # 上线前在服务器上用 .env 文件或改这里：随机长字符串，勿用示例值
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-to-a-long-random-string}
+      # 走 https 时设为 1，会话 cookie 带 Secure 属性
+      COOKIE_SECURE: ${COOKIE_SECURE:-1}
+      # 可选：AI 选品助手接真实大模型时填入
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      # 只绑本机 3000，由 Caddy/Nginx 对外提供 80/443
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # 持久化：账号/订单/询盘/商品等 JSON 数据，容器重建不丢失
+      - app-data:/app/data
+      # 持久化：后台上传的货品图片
+      - app-uploads:/app/public/uploads
+
+volumes:
+  app-data:
+  app-uploads:

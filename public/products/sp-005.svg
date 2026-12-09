@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18222e"/><stop offset="1" stop-color="#0b1017"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#f97316" stop-opacity=".28"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#glow)"/>
+<g stroke="#ffffff" stroke-opacity=".05"><path d="M0 0V600"/><path d="M50 0V600"/><path d="M100 0V600"/><path d="M150 0V600"/><path d="M200 0V600"/><path d="M250 0V600"/><path d="M300 0V600"/><path d="M350 0V600"/><path d="M400 0V600"/><path d="M450 0V600"/><path d="M500 0V600"/><path d="M550 0V600"/><path d="M600 0V600"/><path d="M650 0V600"/><path d="M700 0V600"/><path d="M750 0V600"/><path d="M800 0V600"/><path d="M0 0H800"/><path d="M0 50H800"/><path d="M0 100H800"/><path d="M0 150H800"/><path d="M0 200H800"/><path d="M0 250H800"/><path d="M0 300H800"/><path d="M0 350H800"/><path d="M0 400H800"/><path d="M0 450H800"/><path d="M0 500H800"/><path d="M0 550H800"/><path d="M0 600H800"/></g>
+<rect x="0" y="0" width="800" height="8" fill="#f97316"/>
+<rect x="372" y="80" width="56" height="120" rx="14" fill="#e8edf2"/><path d="M372 110h56M372 140h56M372 170h56" stroke="#38bdf8" stroke-width="9"/><polygon points="355,205 445,205 430,265 370,265" fill="#64748b"/><rect x="382" y="265" width="36" height="85" fill="#9aa7b4"/><path d="M382 285h36M382 310h36M382 335h36" stroke="#334155" stroke-width="7"/><path d="M400 350v45h48" fill="none" stroke="#fbbf24" stroke-width="13"/><path d="M470 360 l28 38 l-40 4 l30 34" fill="none" stroke="#fbbf24" stroke-width="9" stroke-linejoin="round"/>
+<text x="48" y="512" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="800" fill="#e8edf2">Iridium Spark Plug</text>
+<text x="48" y="552" font-family="Arial,Helvetica,sans-serif" font-size="23" fill="#93a4b5">Toyota · OE 90919-01253 · Engine</text>
+<text x="752" y="552" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#f97316">SAMPLE</text>
+</svg>

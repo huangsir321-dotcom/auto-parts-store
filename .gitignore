@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env*.local
+*.log
+.netlify/
+.open-next/
+.wrangler/
+.dev.vars
+cloudflare-env.d.ts

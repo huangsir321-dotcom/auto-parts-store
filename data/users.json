@@ -1,0 +1,20 @@
+[
+  {
+    "id": "u-admin",
+    "name": "Admin",
+    "email": "admin@apex-auto.example",
+    "passwordHash": "scrypt$2a1756895fb3ff7ff0f4d1c6c24c9c47$9412f742dac04268c5c162392beb30bc9b860e9a3dba4eb5e8dcd3c4ca45ac7169381740b1b79bdc50e41b5134738dd28d8bc683aa6d16cea4de413ceebfdcef",
+    "role": "admin",
+    "disabled": false,
+    "createdAt": "2026-12-09T12:45:59.532Z"
+  },
+  {
+    "id": "u-demo",
+    "name": "Demo Customer",
+    "email": "demo@customer.example",
+    "passwordHash": "scrypt$32d06d323620fb9b6f2328107c92399b$064947372537447a9dffdd0a9229b0a61eaac677887400aa87768b632340627be6f266024d7d480d03b6d87b5b8d6994355f82fb7c08ea66b6fcc7370519330f",
+    "role": "customer",
+    "disabled": false,
+    "createdAt": "2026-12-09T12:45:59.532Z"
+  }
+]

@@ -1,0 +1,37 @@
+{
+	// Cloudflare Workers 配置（OpenNext 适配器官方模板 + D1 绑定）
+	// 部署后自动获得免费子域名：https://auto-parts-store.<你的账号子域>.workers.dev
+	// 以后买了域名，在 Cloudflare 后台 Workers -> 该项目 -> Settings -> Domains & Routes 绑定即可。
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "auto-parts-store",
+	"compatibility_date": "2026-12-07",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// 自引用 service binding，service 名必须与上面的 name 一致
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "auto-parts-store"
+		}
+	],
+	"d1_databases": [
+		{
+			// 数据 + 上传图片都存这个免费 D1 数据库（和 OFFCUT 一样，免绑卡）
+			// 不写 database_id：Wrangler 4.45+ 部署时会自动创建名为 auto-parts-db 的库并绑定；
+			// 若你已在后台手动建好同名库，部署会自动绑到那个库。
+			"binding": "DB",
+			"database_name": "auto-parts-db"
+		}
+	],
+	"vars": {
+		// https 下会话 cookie 带 Secure 属性；SESSION_SECRET 请在后台
+		// Settings -> Variables and Secrets 里以 Secret 形式添加，不要写进代码仓库。
+		"COOKIE_SECURE": "1"
+	}
+	// 注意：故意不配 R2 增量缓存和 Images 绑定——R2 开通可能要绑卡，
+	// 本站页面以动态接口为主，无 R2 缓存也能正常运行（和 OFFCUT 免绑卡思路一致）。
+}

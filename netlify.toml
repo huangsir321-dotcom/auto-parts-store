@@ -1,0 +1,17 @@
+# Netlify 部署配置（详见 DEPLOY-NETLIFY.md）
+# Next.js 13.5+ 在 Netlify 上是零配置：官方 Next.js Runtime
+# （@netlify/plugin-nextjs）会在构建时自动安装并自动更新，
+# 官方明确建议不要在 package.json / netlify.toml 里锁定它的版本，
+# 所以这里不写 [[plugins]]，只固定构建命令、发布目录和 Node 版本。
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 注意：不要加 /* -> /index.html 之类的 SPA 兜底重定向，
+# 会盖掉 Next.js 的服务端页面和 /api 接口。
+# 环境变量（DATABASE_URL / SESSION_SECRET / COOKIE_SECURE）
+# 在 Netlify 后台 Site configuration -> Environment variables 里填，
+# 不要写进这个文件（会进 Git 仓库）。改完环境变量必须重新部署才生效。
